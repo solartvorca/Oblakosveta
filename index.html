@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Облако безграничной энергии • Духовная алхимия</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <!-- AOS Animate on Scroll -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --text: #f5f0e6;
+      --accent: #d4af37;          /* золотой */
+      --accent-light: #ffd700;
+      --accent-dark: #b8860b;
+      --violet: #c3b1e1;
+      --blue: #a5d8ff;
+      --glass: rgba(30, 30, 50, 0.25);
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+    
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 5%;
+    }
+    
+    /* Hero */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    }
+    
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(212,175,55,0.15) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+    
+    h1 {
+      font-size: clamp(4.5rem, 12vw, 9rem);
+      background: linear-gradient(90deg, #ffd700, #d4af37, #ffd700);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1.2rem;
+      text-shadow: 0 0 50px rgba(212,175,55,0.5);
+    }
+    
+    .subtitle {
+      font-size: 1.6rem;
+      max-width: 800px;
+      margin: 0 auto 2.5rem;
+      opacity: 0.9;
+    }
+    
+    .slogan {
+      font-size: 2.2rem;
+      color: var(--blue);
+      margin: 1.5rem 0 2.5rem;
+      font-style: italic;
+    }
+    
+    .btn {
+      display: inline-block;
+      padding: 1.2rem 3rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #0a0a0f;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.3rem;
+      margin: 1rem;
+      transition: all 0.4s ease;
+      box-shadow: 0 10px 40px rgba(212,175,55,0.3);
+    }
+    
+    .btn:hover {
+      transform: translateY(-5px) scale(1.06);
+      box-shadow: 0 20px 60px rgba(212,175,55,0.5);
+      background: linear-gradient(135deg, var(--accent-light), var(--accent));
+    }
+    
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--accent);
+      color: var(--accent-light);
+    }
+    
+    .btn-outline:hover {
+      background: var(--accent);
+      color: #0a0a0f;
+    }
+    
+    /* Sections */
+    section {
+      padding: 120px 0;
+    }
+    
+    h2 {
+      font-size: 3.8rem;
+      text-align: center;
+      margin-bottom: 3rem;
+      background: linear-gradient(90deg, #ffd700, #d4af37);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .intro-text {
+      max-width: 900px;
+      margin: 0 auto 4rem;
+      font-size: 1.3rem;
+      text-align: center;
+      opacity: 0.92;
+    }
+    
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2.5rem;
+      margin: 4rem 0;
+    }
+    
+    .benefit-card {
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(212,175,55,0.2);
+      border-radius: 24px;
+      padding: 2.5rem;
+      text-align: center;
+      transition: all 0.5s ease;
+    }
+    
+    .benefit-card:hover {
+      transform: translateY(-15px);
+      border-color: var(--accent-light);
+      box-shadow: 0 25px 60px rgba(212,175,55,0.25);
+    }
+    
+    .benefit-icon {
+      font-size: 3rem;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+    
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 24px;
+      box-shadow: 0 30px 70px rgba(0,0,0,0.6);
+      background: #000;
+      margin: 4rem 0;
+      border: 1px solid rgba(212,175,55,0.15);
+    }
+    
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+    }
+    
+    .quote {
+      font-size: 1.9rem;
+      font-style: italic;
+      text-align: center;
+      margin: 3rem auto;
+      max-width: 900px;
+      padding: 2rem;
+      background: rgba(195,177,225,0.08);
+      border-radius: 20px;
+      border-left: 6px solid var(--accent);
+    }
+    
+    .center-btn {
+      text-align: center;
+      margin: 5rem 0;
+    }
+    
+    footer {
+      background: #05050a;
+      padding: 6rem 0 4rem;
+      text-align: center;
+      font-size: 1.1rem;
+      opacity: 0.75;
+    }
+    
+    @media (max-width: 768px) {
+      h1 { font-size: clamp(3.8rem, 11vw, 7rem); }
+      h2 { font-size: 3rem; }
+      section { padding: 80px 0; }
+      .btn { padding: 1rem 2.2rem; font-size: 1.15rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <section id="hero" data-aos="fade-up">
+    <div class="hero-content">
+      <h1>Облако<br>безграничной энергии</h1>
+      <p class="subtitle">Духовная алхимия, которая меняет реальность здесь и сейчас. Создай проявление своего Духа и служи миру.</p>
+      <div class="slogan">С Богом в душе — всё возможно</div>
+      
+      <a href="https://vkvideo.ru/video-186690269_456239313?list=c0d1684c0c2abb7291" class="btn" target="_blank">▶️ Начать медитацию</a>
+      <a href="https://vkvideo.ru/video-186690269_456239312" class="btn btn-outline" target="_blank">Смотреть обзор</a>
+    </div>
+  </section>
+
+  <!-- Введение -->
+  <section class="container" data-aos="fade-up" data-aos-delay="100">
+    <h2>Что это за практика?</h2>
+    <p class="intro-text">
+      Прямо сейчас вокруг тебя пульсирует невидимый океан силы… Ты — зодчий своей судьбы. Облако — это проявление твоего творческого огня, Я ЕСМЬ присутствия. Расширяй его от 9 футов до бесконечности, управляй интенсивностью как реостатом, создавай священный алтарь внутри и призывай Владык. Один раз по-настоящему ухватив это видение — Божий дар останется с тобой навсегда.
+    </p>
+
+    <div class="benefits-grid">
+      <div class="benefit-card" data-aos="zoom-in" data-aos-delay="200">
+        <div class="benefit-icon"><i class="fas fa-star"></i></div>
+        <h3>Достижение любой цели</h3>
+        <p>с божественной лёгкостью и синхронией</p>
+      </div>
+      <div class="benefit-card" data-aos="zoom-in" data-aos-delay="300">
+        <div class="benefit-icon"><i class="fas fa-heartbeat"></i></div>
+        <h3>Глубокое исцеление</h3>
+        <p>тела, души, кармы на всех уровнях</p>
+      </div>
+      <div class="benefit-card" data-aos="zoom-in" data-aos-delay="400">
+        <div class="benefit-icon"><i class="fas fa-pray"></i></div>
+        <h3>Единство с Божественным</h3>
+        <p>постоянное ощущение Присутствия</p>
+      </div>
+      <div class="benefit-card" data-aos="zoom-in" data-aos-delay="500">
+        <div class="benefit-icon"><i class="fas fa-globe"></i></div>
+        <h3>Служение миру</h3>
+        <p>человечеству и планете через Облако</p>
+      </div>
+      <div class="benefit-card" data-aos="zoom-in" data-aos-delay="600">
+        <div class="benefit-icon"><i class="fas fa-lightbulb"></i></div>
+        <h3>Ясность и внутренний огонь</h3>
+        <p>на каждый день жизни</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Видео-обзор -->
+  <section class="container" data-aos="fade-up">
+    <h2>Видео-обзор практики</h2>
+    <div class="video-wrapper">
+      <iframe src="https://vk.com/video_ext.php?oid=-186690269&id=456239312&hd=2" frameborder="0" allowfullscreen allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    </div>
+    <p style="text-align:center; opacity:0.9; margin-top:1.5rem;">2–5 минут, чтобы почувствовать суть и энергию</p>
+  </section>
+
+  <!-- Полная медитация -->
+  <section class="container" data-aos="fade-up">
+    <h2>Полная запись медитации</h2>
+    <div class="video-wrapper">
+      <iframe src="https://vk.com/video_ext.php?oid=-186690269&id=456239313&hd=2" frameborder="0" allowfullscreen allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    </div>
+    <p style="text-align:center; opacity:0.9; margin-top:1.5rem;">≈ 30–40 минут • Наушники, уединение, закрытые глаза</p>
+  </section>
+
+  <!-- Дополнительные материалы -->
+  <section class="container center-btn" data-aos="fade-up">
+    <h2>Полный текст медитации</h2>
+    <p style="margin-bottom: 2rem; text-align:center; opacity:0.9;">Для чтения и повторения самостоятельно</p>
+    <a href="https://telegra.ph/Meditaciya-dlya-myslennogo-vossozdaniya-Oblaka-03-17" class="btn" target="_blank">
+      <i class="fas fa-book-open" style="margin-right:0.8rem;"></i> Читать текст
+    </a>
+  </section>
+
+  <section class="container center-btn" data-aos="fade-up">
+    <h2>Подробная статья</h2>
+    <p style="margin-bottom: 2rem; text-align:center; opacity:0.9;">Духовная алхимия: как создать Облако для трансформации жизни</p>
+    <a href="https://telegra.ph/Duhovnaya-alhimiya-Kak-sozdat-oblako-bezgranichnoj-ehnergii-dlya-transformacii-zhizni-03-17" class="btn btn-outline" target="_blank">
+      <i class="fas fa-scroll" style="margin-right:0.8rem;"></i> Открыть статью
+    </a>
+  </section>
+
+  <!-- Цитаты -->
+  <section class="container" data-aos="fade-up">
+    <div class="quote">«С Богом в душе всё возможно»</div>
+    <div class="quote">«Я ЕСМЬ — это облако, оно во мне»</div>
+    <div class="quote">«Ты — сам свет, создающий облака»</div>
+    <div class="quote">«Как Христос на горе Преображения — используй это для служения всему человечеству»</div>
+    <div class="quote">«Если ты хотя бы раз по-настоящему ухватил это видение — Божий дар останется с тобой навсегда»</div>
+  </section>
+
+  <!-- Финальный CTA -->
+  <section class="container center-btn" data-aos="fade-up">
+    <h2>Готов преобразить реальность?</h2>
+    <p style="font-size:1.5rem; margin:2rem auto; max-width:800px; text-align:center; opacity:0.95;">
+      Это мгновение — самое важное. Не откладывай.
+    </p>
+    <a href="https://vkvideo.ru/video-186690269_456239313?list=c0d1684c0c2abb7291" class="btn" style="font-size:1.6rem; padding:1.4rem 4rem;" target="_blank">
+      Запустить Облако сейчас →
+    </a>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>Облако безграничной энергии — твой ключ к божественной силе и служению</p>
+    <p style="margin-top:1.5rem; font-size:0.95rem;">2026 • С любовью к твоему Свету</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1000,
+      once: true,
+      easing: 'ease-out'
+    });
+  </script>
+</body>
+</html>
